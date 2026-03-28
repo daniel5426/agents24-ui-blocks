@@ -1,0 +1,12 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@agents24/ui-blocks-contract": ["../../packages/ui-blocks-contract/src/index.ts"],
+      "@agents24/ui-blocks-react": ["../../packages/ui-blocks-react/src/index.tsx"]
+    },
+    "noEmit": true
+  },
+  "include": ["src/**/*.ts", "src/**/*.tsx"]
+}
