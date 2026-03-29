@@ -21,7 +21,9 @@ export function BlockShell({
     >
       <div className="px-4 pt-4 pb-2">
         <div className={theme.title}>{block.title}</div>
-        {block.subtitle ? <div className={theme.subtitle}>{block.subtitle}</div> : null}
+        <div className={cx(theme.subtitle, !block.subtitle && "invisible")} aria-hidden={!block.subtitle}>
+          {block.subtitle ?? "placeholder"}
+        </div>
       </div>
       <div className="px-4 pb-4">{children}</div>
       {block.footnote ? (

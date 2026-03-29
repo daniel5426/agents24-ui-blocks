@@ -70,8 +70,12 @@ function BundleViewInner({
     <div className={cx("space-y-4", className)}>
       {bundle.title || bundle.subtitle ? (
         <div>
-          {bundle.title ? <div className={theme.bundleTitle}>{bundle.title}</div> : null}
-          {bundle.subtitle ? <div className={theme.bundleSubtitle}>{bundle.subtitle}</div> : null}
+          <div className={cx(theme.bundleTitle, !bundle.title && "invisible")} aria-hidden={!bundle.title}>
+            {bundle.title ?? "placeholder"}
+          </div>
+          <div className={cx(theme.bundleSubtitle, !bundle.subtitle && "invisible")} aria-hidden={!bundle.subtitle}>
+            {bundle.subtitle ?? "placeholder"}
+          </div>
         </div>
       ) : null}
 

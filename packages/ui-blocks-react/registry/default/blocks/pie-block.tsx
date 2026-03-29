@@ -9,8 +9,8 @@ export function PieBlock({ block }: { block: UIChartBlock }) {
 
   return (
     <BlockShell block={block}>
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_160px]">
-        <div className="h-56 w-full">
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(170px,0.85fr)]">
+        <div className="h-44 w-full">
           <ResponsiveContainer width="100%" height="100%">
             <PieChart>
               <Pie data={block.data} dataKey="value" nameKey="label" innerRadius={42} outerRadius={78}>
@@ -32,8 +32,8 @@ export function PieBlock({ block }: { block: UIChartBlock }) {
         </div>
         <div className="space-y-2 self-center">
           {block.data.map((item, index) => (
-            <div key={item.label} className="flex items-center justify-between gap-3 text-sm">
-              <div className="flex items-center gap-2">
+            <div key={item.label} className="flex items-center gap-3 text-sm">
+              <div className="flex min-w-0 items-center gap-2">
                 <span
                   className="size-2 rounded-full"
                   style={{ backgroundColor: theme.chartColors[index % theme.chartColors.length] }}

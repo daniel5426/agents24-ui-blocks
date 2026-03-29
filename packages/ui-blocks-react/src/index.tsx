@@ -99,7 +99,9 @@ function BlockShell({
     >
       <div className="px-4 pt-4 pb-2">
         <div className="text-[11px] font-bold uppercase tracking-[0.08em] text-slate-900">{block.title}</div>
-        {block.subtitle ? <div className="mt-1 text-xs text-slate-400">{block.subtitle}</div> : null}
+        <div className={cx("mt-1 text-xs text-slate-400", !block.subtitle && "invisible")} aria-hidden={!block.subtitle}>
+          {block.subtitle ?? "placeholder"}
+        </div>
       </div>
       <div className="px-4 pb-4">{children}</div>
       {block.footnote ? (
@@ -200,8 +202,8 @@ function renderChart(block: Extract<UIBlock, { kind: "pie" | "bar" }>) {
   if (block.kind === "pie") {
     return (
       <BlockShell block={block}>
-        <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_160px]">
-          <div className="h-56 w-full">
+        <div className="grid gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(170px,0.85fr)]">
+          <div className="h-44 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
                 <Pie data={block.data} dataKey="value" nameKey="label" innerRadius={42} outerRadius={78}>
@@ -215,8 +217,8 @@ function renderChart(block: Extract<UIBlock, { kind: "pie" | "bar" }>) {
           </div>
           <div className="space-y-2 self-center">
             {block.data.map((item, index) => (
-              <div key={item.label} className="flex items-center justify-between gap-3 text-sm">
-                <div className="flex items-center gap-2">
+              <div key={item.label} className="flex items-center gap-3 text-sm">
+                <div className="flex min-w-0 items-center gap-2">
                   <span className="size-2 rounded-full" style={{ backgroundColor: COLORS[index % COLORS.length] }} />
                   <span className="text-slate-400">{item.label}</span>
                 </div>
@@ -312,8 +314,12 @@ export function UIBlocksBundleView({ bundle, className, overrides }: UIBlocksBun
     <div className={cx("space-y-4", className)}>
       {bundle.title || bundle.subtitle ? (
         <div>
-          {bundle.title ? <div className="text-[11px] font-bold uppercase tracking-[0.08em] text-slate-900">{bundle.title}</div> : null}
-          {bundle.subtitle ? <div className="mt-1 text-xs text-slate-400">{bundle.subtitle}</div> : null}
+          <div className={cx("text-[11px] font-bold uppercase tracking-[0.08em] text-slate-900", !bundle.title && "invisible")} aria-hidden={!bundle.title}>
+            {bundle.title ?? "placeholder"}
+          </div>
+          <div className={cx("mt-1 text-xs text-slate-400", !bundle.subtitle && "invisible")} aria-hidden={!bundle.subtitle}>
+            {bundle.subtitle ?? "placeholder"}
+          </div>
         </div>
       ) : null}
 
