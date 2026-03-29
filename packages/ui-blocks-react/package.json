@@ -1,6 +1,6 @@
 {
   "name": "@agents24/ui-blocks-react",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": false,
   "description": "Shadcn-style source installer and React template registry for Agents24 UI Blocks.",
   "license": "MIT",
@@ -40,11 +40,13 @@
     "@agents24/ui-blocks-contract": "workspace:*"
   },
   "peerDependencies": {
+    "motion": "^12.0.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "recharts": "^2.15.4"
   },
   "devDependencies": {
+    "motion": "^12.36.0",
     "@types/react": "^19.2.5",
     "@types/react-dom": "^19.2.3",
     "react": "^19.2.0",

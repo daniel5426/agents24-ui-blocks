@@ -1,6 +1,6 @@
 {
   "name": "@agents24/ui-blocks-contract",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": false,
   "description": "Framework-neutral contract, types, and validation for Agents24 UI Blocks.",
   "license": "MIT",
