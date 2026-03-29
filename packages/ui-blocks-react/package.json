@@ -2,12 +2,15 @@
   "name": "@agents24/ui-blocks-react",
   "version": "0.1.0",
   "private": false,
-  "description": "React renderer for Agents24 UI Blocks.",
+  "description": "Shadcn-style source installer and React template registry for Agents24 UI Blocks.",
   "license": "MIT",
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "bin": {
+    "ui-blocks-react": "./dist/cli.cjs"
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -18,18 +21,18 @@
   },
   "files": [
     "dist",
+    "registry",
     "README.md",
     "LICENSE"
   ],
   "sideEffects": false,
   "publishConfig": {
-    "access": "public",
-    "provenance": true
+    "access": "public"
   },
   "scripts": {
-    "build": "tsup src/index.tsx --format esm,cjs --dts",
+    "build": "tsup src/index.tsx src/cli.ts --format esm,cjs --dts",
     "typecheck": "tsc --project tsconfig.json --noEmit",
-    "test": "tsx --test test/*.test.tsx",
+    "test": "tsx --test test/*.test.ts test/*.test.tsx",
     "lint": "tsc --project tsconfig.json --noEmit",
     "smoke:pack": "pnpm pack --pack-destination ../../.artifacts"
   },
@@ -51,4 +54,3 @@
     "tsx": "^4.20.6"
   }
 }
-

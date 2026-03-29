@@ -35,6 +35,6 @@ test("UIBlocksBundleView renders starter blocks", () => {
 
 test("UIBlocksLoadingSkeleton renders without app-local dependencies", () => {
   const html = renderToStaticMarkup(<UIBlocksLoadingSkeleton />);
-  assert.match(html, /bg-slate-200/);
+  assert.match(html, /border-b border-slate-200/);
+  assert.match(html, /bg-slate-900\/10/);
 });
-

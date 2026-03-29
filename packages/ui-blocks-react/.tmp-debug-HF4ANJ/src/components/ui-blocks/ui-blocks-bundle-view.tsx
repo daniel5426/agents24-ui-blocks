@@ -1,0 +1,80 @@
+import type { UIBlock, UIBlocksBundle } from "@agents24/ui-blocks-contract";
+import { Fragment } from "react";
+
+import { BarBlock } from "./blocks/bar-block";
+import { CompareBlock } from "./blocks/compare-block";
+import { KPIBlock } from "./blocks/kpi-block";
+import { NoteBlock } from "./blocks/note-block";
+import { PieBlock } from "./blocks/pie-block";
+import { TableBlock } from "./blocks/table-block";
+import { cx, normalizeRow } from "./lib/layout";
+
+function renderBlock(block: UIBlock) {
+  if (block.kind === "kpi") {
+    return (
+      <Fragment key={block.id}>
+        <KPIBlock block={block} />
+      </Fragment>
+    );
+  }
+  if (block.kind === "pie") {
+    return (
+      <Fragment key={block.id}>
+        <PieBlock block={block} />
+      </Fragment>
+    );
+  }
+  if (block.kind === "bar") {
+    return (
+      <Fragment key={block.id}>
+        <BarBlock block={block} />
+      </Fragment>
+    );
+  }
+  if (block.kind === "compare") {
+    return (
+      <Fragment key={block.id}>
+        <CompareBlock block={block} />
+      </Fragment>
+    );
+  }
+  if (block.kind === "table") {
+    return (
+      <Fragment key={block.id}>
+        <TableBlock block={block} />
+      </Fragment>
+    );
+  }
+  return (
+    <Fragment key={block.id}>
+      <NoteBlock block={block} />
+    </Fragment>
+  );
+}
+
+export function UIBlocksBundleView({
+  bundle,
+  className,
+}: {
+  bundle: UIBlocksBundle;
+  className?: string;
+}) {
+  const normalizedRows = bundle.rows.map(normalizeRow);
+
+  return (
+    <div className={cx("space-y-4", className)}>
+      {bundle.title || bundle.subtitle ? (
+        <div>
+          {bundle.title ? <div className="text-sm font-semibold text-slate-900">{bundle.title}</div> : null}
+          {bundle.subtitle ? <div className="mt-0.5 text-xs text-slate-500">{bundle.subtitle}</div> : null}
+        </div>
+      ) : null}
+
+      {normalizedRows.map((row, index) => (
+        <div key={`row-${index}`} className="grid grid-cols-1 gap-4 md:grid-cols-12">
+          {row.blocks.map((block) => renderBlock(block))}
+        </div>
+      ))}
+    </div>
+  );
+}

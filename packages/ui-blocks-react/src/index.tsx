@@ -35,11 +35,11 @@ export type UIBlocksBundleViewProps = {
 };
 
 const COLORS = [
-  "var(--ui-blocks-chart-1, #0f766e)",
-  "var(--ui-blocks-chart-2, #1d4ed8)",
-  "var(--ui-blocks-chart-3, #b45309)",
-  "var(--ui-blocks-chart-4, #7c3aed)",
-  "var(--ui-blocks-chart-5, #be123c)"
+  "var(--ui-blocks-chart-1, #1e3a5f)",
+  "var(--ui-blocks-chart-2, #2d5f8a)",
+  "var(--ui-blocks-chart-3, #4b8bbe)",
+  "var(--ui-blocks-chart-4, #7ab8e0)",
+  "var(--ui-blocks-chart-5, #b0d4f1)"
 ];
 
 function cx(...parts: Array<string | false | null | undefined>): string {
@@ -93,17 +93,17 @@ function BlockShell({
     <section
       key={block.id}
       className={cx(
-        "col-span-1 overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm",
+        "col-span-1 overflow-hidden border-b border-slate-200 bg-transparent",
         spanClass(block.span)
       )}
     >
       <div className="px-4 pt-4 pb-2">
-        <div className="text-sm font-semibold text-slate-900">{block.title}</div>
-        {block.subtitle ? <div className="mt-0.5 text-xs text-slate-500">{block.subtitle}</div> : null}
+        <div className="text-[11px] font-bold uppercase tracking-[0.08em] text-slate-900">{block.title}</div>
+        {block.subtitle ? <div className="mt-1 text-xs text-slate-400">{block.subtitle}</div> : null}
       </div>
       <div className="px-4 pb-4">{children}</div>
       {block.footnote ? (
-        <div className="border-t border-slate-200 px-4 py-2 text-[0.7rem] text-slate-500">{block.footnote}</div>
+        <div className="border-t border-slate-200 px-4 py-2 text-[0.65rem] text-slate-400">{block.footnote}</div>
       ) : null}
     </section>
   );
@@ -127,7 +127,7 @@ function renderCompare(block: UICompareBlock) {
           pct={(block.rightValue / max) * 100}
           value={block.rightValue}
         />
-        {block.delta ? <div className="text-xs text-slate-500">{block.delta}</div> : null}
+        {block.delta ? <div className="text-xs text-slate-400">{block.delta}</div> : null}
       </div>
     </BlockShell>
   );
@@ -147,8 +147,8 @@ function CompareRow({
   return (
     <div className="space-y-1">
       <div className="flex items-baseline justify-between gap-3">
-        <span className="text-sm text-slate-500">{label}</span>
-        <span className="text-lg font-semibold tabular-nums text-slate-900">{value.toLocaleString()}</span>
+        <span className="text-xs uppercase tracking-wider text-slate-400">{label}</span>
+        <span className="text-lg font-light tabular-nums text-slate-900">{value.toLocaleString()}</span>
       </div>
       <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100">
         <div className="h-full rounded-full" style={{ backgroundColor: color, width: `${pct}%` }} />
@@ -165,7 +165,7 @@ function renderTable(block: UITableBlock) {
           <thead>
             <tr>
               {block.columns.map((column) => (
-                <th key={column} className="border-b border-slate-200 px-2 py-2 text-left font-medium text-slate-500">
+                <th key={column} className="border-b-2 border-slate-900 px-2 py-2 text-left text-[10px] font-bold uppercase tracking-wider text-slate-400">
                   {column}
                 </th>
               ))}
@@ -191,7 +191,7 @@ function renderTable(block: UITableBlock) {
 function renderNote(block: UINoteBlock) {
   return (
     <BlockShell block={block}>
-      <div className="text-sm leading-relaxed text-slate-600">{block.text}</div>
+      <div className="text-sm leading-relaxed text-slate-500 italic">{block.text}</div>
     </BlockShell>
   );
 }
@@ -218,9 +218,9 @@ function renderChart(block: Extract<UIBlock, { kind: "pie" | "bar" }>) {
               <div key={item.label} className="flex items-center justify-between gap-3 text-sm">
                 <div className="flex items-center gap-2">
                   <span className="size-2 rounded-full" style={{ backgroundColor: COLORS[index % COLORS.length] }} />
-                  <span className="text-slate-500">{item.label}</span>
+                  <span className="text-slate-400">{item.label}</span>
                 </div>
-                <span className="font-medium tabular-nums text-slate-900">{item.value.toLocaleString()}</span>
+                <span className="font-light tabular-nums text-slate-900">{item.value.toLocaleString()}</span>
               </div>
             ))}
           </div>
@@ -231,12 +231,23 @@ function renderChart(block: Extract<UIBlock, { kind: "pie" | "bar" }>) {
 
   return (
     <BlockShell block={block}>
-      <div className="h-56 w-full">
+      <div className="h-56 w-full" dir="ltr">
         <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={block.data} layout="vertical" margin={{ left: 8, right: 8 }}>
-            <CartesianGrid horizontal={false} strokeDasharray="3 3" />
-            <XAxis type="number" tickLine={false} axisLine={false} />
-            <YAxis dataKey="label" type="category" width={90} tickLine={false} axisLine={false} />
+          <BarChart data={block.data} layout="vertical" margin={{ left: 24, right: 12, top: 4, bottom: 4 }}>
+            <CartesianGrid horizontal={false} stroke="#f1f5f9" strokeDasharray="3 3" />
+            <XAxis type="number" tickLine={false} axisLine={false} tick={{ fill: "#94a3b8", fontSize: 12 }} />
+            <YAxis
+              dataKey="label"
+              type="category"
+              orientation="left"
+              mirror={false}
+              interval={0}
+              tickMargin={12}
+              width={136}
+              tickLine={false}
+              axisLine={false}
+              tick={{ fill: "#94a3b8", fontSize: 12, textAnchor: "end" }}
+            />
             <Tooltip />
             <Bar dataKey="value" radius={4}>
               {block.data.map((entry, index) => (
@@ -258,7 +269,7 @@ function renderBlock(block: UIBlock, overrides?: UIBlocksRendererOverrides) {
     return (
       <React.Fragment key={block.id}>
         <BlockShell block={block}>
-          <div className="text-3xl font-semibold tabular-nums text-slate-900">{block.value}</div>
+          <div className="text-4xl font-light tabular-nums text-slate-900">{block.value}</div>
         </BlockShell>
       </React.Fragment>
     );
@@ -301,8 +312,8 @@ export function UIBlocksBundleView({ bundle, className, overrides }: UIBlocksBun
     <div className={cx("space-y-4", className)}>
       {bundle.title || bundle.subtitle ? (
         <div>
-          {bundle.title ? <div className="text-sm font-semibold text-slate-900">{bundle.title}</div> : null}
-          {bundle.subtitle ? <div className="mt-0.5 text-xs text-slate-500">{bundle.subtitle}</div> : null}
+          {bundle.title ? <div className="text-[11px] font-bold uppercase tracking-[0.08em] text-slate-900">{bundle.title}</div> : null}
+          {bundle.subtitle ? <div className="mt-1 text-xs text-slate-400">{bundle.subtitle}</div> : null}
         </div>
       ) : null}
 
@@ -319,14 +330,14 @@ export function UIBlocksLoadingSkeleton() {
   return (
     <div className="space-y-4">
       <div className="space-y-2">
-        <div className="h-4 w-40 rounded bg-slate-200" />
-        <div className="h-3 w-56 rounded bg-slate-100" />
+        <div className="h-3 w-40 bg-slate-900/10" />
+        <div className="h-3 w-56 bg-slate-900/5" />
       </div>
       <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
         {Array.from({ length: 4 }).map((_, index) => (
-          <div key={`kpi-${index}`} className="col-span-1 rounded-lg border border-slate-200 bg-white p-4 md:col-span-3">
-            <div className="h-3 w-20 rounded bg-slate-100" />
-            <div className="mt-4 h-8 w-16 rounded bg-slate-200" />
+          <div key={`kpi-${index}`} className="col-span-1 border-b border-slate-200 bg-transparent p-4 md:col-span-3">
+            <div className="h-3 w-20 bg-slate-900/5" />
+            <div className="mt-4 h-8 w-16 bg-slate-900/10" />
           </div>
         ))}
       </div>

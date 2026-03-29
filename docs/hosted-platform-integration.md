@@ -10,5 +10,5 @@ For custom frontends:
 
 - install `@agents24/ui-blocks-contract`
 - install `@agents24/ui-blocks-react`
-- render any tool output whose `kind` is `ui_blocks_bundle`
-
+- run `npx @agents24/ui-blocks-react init`
+- render any tool output whose `kind` is `ui_blocks_bundle` with the local generated source

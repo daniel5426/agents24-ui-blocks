@@ -1,0 +1,9 @@
+{
+  "name": "debug-app",
+  "private": true,
+  "dependencies": {
+    "react": "^19.2.0",
+    "recharts": "^2.15.4",
+    "@agents24/ui-blocks-contract": "^0.1.0"
+  }
+}
